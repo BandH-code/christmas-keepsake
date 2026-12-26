@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>A Christmas Keepsake — For My Favorite Trio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Looping Background Audio -->
+  <audio id="bg-music" src="assets/mistletoe.mp3" autoplay loop preload="auto"></audio>
+
+  <!-- Floating Vinyl Music Controller -->
+  <button id="music-toggle" class="vinyl-btn" title="Play / Pause Mistletoe">
+    <span class="vinyl-disc" id="vinyl-disc">🎵</span>
+    <span class="vinyl-label" id="vinyl-label">Play Music</span>
+  </button>
+
+  <!-- SCREEN 1: Realistic Stationery Envelope Opener -->
+  <section id="envelope-screen" class="screen active">
+    <div class="envelope-stage">
+      <p class="eyebrow">A Private Holiday Keepsake • 2026</p>
+      <h1 class="hero-title">For My Favorite Trio</h1>
+      <p class="hero-sub">Tap the wax seal </p>
+
+      <div class="envelope-scene" id="envelope-scene">
+        <div class="envelope-shadow"></div>
+        <div class="envelope-shell" id="envelope-shell">
+          <!-- Back & Inner Liner -->
+          <div class="env-back"></div>
+          <div class="env-liner"></div>
+
+          <!-- Sliding Letter Card Inside -->
+          <div class="env-insert">
+            <span class="insert-ornament">✦</span>
+            <p class="insert-title">Merry Christmas</p>
+            <p class="insert-sub">Delivered with love</p>
+          </div>
+
+          <!-- Side & Bottom Folds -->
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+
+          <!-- Front Address Card -->
+          <div class="env-address-note">
+            <span class="env-tag">Delivered with love</span>
+          </div>
+
+          <!-- Top 3D Flap -->
+          <div class="env-flap" id="env-flap"></div>
+
+          <!-- Embossed Wax Seal -->
+          <button id="wax-seal-btn" class="wax-seal" aria-label="Break wax seal and open envelope">
+            <span class="seal-ring">2026</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: Main Interactive Experience -->
+  <main id="main-experience" class="hidden">
+    <!-- Header -->
+    <header class="site-header">
+      <p class="eyebrow">Merry Christmas 2026</p>
+      <h2>Your Winter Memories &amp; Secret Vaults</h2>
+      <p class="header-desc">Flip through your moments, watch the clips, and unlock your personal letters below.</p>
+    </header>
+
+    <!-- Section A: Realistic Family Letter -->
+    <section class="card-section">
+      <div class="parchment-card realistic-letter">
+        <div class="letter-crease" aria-hidden="true"></div>
+        <div class="corner-ornament">✦</div>
+        <h3>To My Favorite Trio 🥰🥰,</h3>
+        <p>Sending so much love from my corner of the world to yours this festive season. Another year has flown by, and while life keeps pulling us in different directions, knowing that you are building such a warm, lively home together brings me real peace. Looking at these photos of the three of you wrapped up in winter magic, my heart is genuinely so full watching you build this little world, from huge life milestones to snowy adventures, is easily my favorite thing to witness.</p>
+        <p>May this Christmas bring your home endless laughter, warm nights, full hearts, and memories you’ll still be smiling about decades from now. I hope you always feel celebrated, loved, and held.</p>
+        <p>As you step into the new year, I wish you steady health, financial breathing room, open doors, and plenty of ordinary days that turn out to be unforgettable. Thank you for being the brightest part of my year. I love you all endlessly!</p>
+        <div class="letter-signoff">
+          <p class="signature">With all my love ❣️ </p>
+          <span class="letter-seal" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section B: Seamless In-Place Memory Storybook -->
+    <section class="card-section">
+      <h3 class="section-heading">Memory Storybook</h3>
+      <p class="section-sub">Turn the pages of your winter chapter</p>
+
+      <div class="book-stage">
+        <div class="book-frame" id="book-frame">
+          <!-- Open Book Spread (anchors the exact stage dimensions) -->
+          <div class="storybook" id="storybook">
+            <div class="book-spine"></div>
+            <div class="turning-leaf" id="turning-leaf" aria-hidden="true"></div>
+
+            <!-- Left Page: Photo -->
+            <div class="book-page left-page">
+              <div class="page-photo-wrap">
+                <img id="book-img" src="assets/pic1.jpeg" alt="Family memory" />
+              </div>
+            </div>
+
+            <!-- Right Page: Quote & Notes -->
+            <div class="book-page right-page">
+              <span class="page-ornament">✦</span>
+              <p id="book-quote" class="book-quote"></p>
+              <p id="book-subnote" class="book-subnote"></p>
+              <span id="book-spread-label" class="spread-label">Page I</span>
+            </div>
+          </div>
+
+          <!-- Closed Hardcover Centered Directly Over the Spine -->
+          <button type="button" class="book-cover" id="book-cover" aria-label="Open Memory Storybook">
+            <span class="cover-border">
+              <span class="cover-ornament">✦ ✦ ✦</span>
+              <span class="cover-title">Memory Storybook</span>
+              <span class="cover-sub">Tap to open </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="flipbook-controls hidden" id="flipbook-controls">
+          <button id="prev-btn" class="gold-btn outline">← Previous Page</button>
+          <button id="next-btn" class="gold-btn">Next Page →</button>
+          <button id="close-book-btn" class="gold-btn outline">Close Book</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C: Silent Looping Video Moments -->
+    <section class="card-section">
+      <h3 class="section-heading">Captured in Motion</h3>
+
+      <div class="video-grid">
+        <div class="video-card">
+          <video src="assets/video1.mp4" autoplay loop muted playsinline></video>
+          <p class="video-caption">Snowy E-Bike Action ❄️</p>
+        </div>
+        <div class="video-card">
+          <video src="assets/video2.mp4" autoplay loop muted playsinline></video>
+          <p class="video-caption">Our Little Superstar ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section D: Password-Protected Private Envelopes -->
+    <section class="card-section">
+      <h3 class="section-heading">Private Letters Vault</h3>
+      <p class="section-sub">Each envelope requires a secret code. Hint: One requires teamwork!</p>
+
+      <div class="vault-grid">
+        <!-- Envelope 1: Sister -->
+        <div class="vault-card" data-person="sis">
+          <div class="vault-badge">Envelope I</div>
+          <h4>To My Dearest Sister</h4>
+          <p class="clue-text"><strong>Clue:</strong> "The month &amp; day a legend arrived, followed by her royal title."</p>
+          <div class="unlock-row">
+            <input type="password" placeholder="Enter secret code..." class="code-input" />
+            <button class="gold-btn unlock-btn">Unlock</button>
+          </div>
+          <p class="error-msg"></p>
+        </div>
+
+        <!-- Envelope 2: Bro-in-Law -->
+        <div class="vault-card" data-person="bro">
+          <div class="vault-badge">Envelope II</div>
+          <h4>To My Bro</h4>
+          <p class="clue-text"><strong>Clue:</strong> "Four letters for the promise she said 'yes' to, plus the day &amp; month everything changed."</p>
+          <div class="unlock-row">
+            <input type="password" placeholder="Enter secret code..." class="code-input" />
+            <button class="gold-btn unlock-btn">Unlock</button>
+          </div>
+          <p class="error-msg"></p>
+        </div>
+
+        <!-- Envelope 3: Little Champ (Split Code) -->
+        <div class="vault-card featured-vault" data-person="son">
+          <div class="vault-badge">Envelope III • Team Mission</div>
+          <h4>To Our Little King</h4>
+          <p class="clue-text"><strong>Clue:</strong> "Mom holds the first half. Dad holds the second half. Combine both codes together!"</p>
+          <div class="unlock-row">
+            <input type="password" placeholder="Mom's half + Dad's half..." class="code-input" />
+            <button class="gold-btn unlock-btn">Unlock</button>
+          </div>
+          <p class="error-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section E: Living Frame Finale -->
+    <section class="card-section finale-section">
+      <h3 class="section-heading">All The Love in One Frame</h3>
+      <p class="section-sub">❤️❤️❤️</p>
+
+      <div class="living-frame">
+        <div id="collage-left" class="collage-wing"></div>
+
+        <div class="spotlight-stage">
+          <img id="spotlight-img" src="assets/pic1.jpeg" alt="Spotlight memory" />
+          <p id="spotlight-caption" class="spotlight-caption">Mom &amp; little champ ♥</p>
+        </div>
+
+        <div id="collage-right" class="collage-wing"></div>
+      </div>
+
+      <blockquote class="finale-quote">
+        “May your table stay full, your doorway stay warm, and your home keep turning small, fleeting moments into the memories you hold onto longest.”
+      </blockquote>
+    </section>
+  </main>
+
+  <!-- Modal for Unlocked Private Letters -->
+  <div id="letter-modal" class="modal-backdrop hidden">
+    <div class="modal-parchment realistic-letter">
+      <div class="letter-crease" aria-hidden="true"></div>
+      <button id="close-modal" class="close-btn" aria-label="Close letter">✕</button>
+      <p class="eyebrow"></p>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body" class="modal-text"></div>
+      <p class="signature">Merry Christmas 2026 ♥</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
